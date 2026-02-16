@@ -1,0 +1,307 @@
+AG3D CALCULADORA – INSTRUÇÃO OFICIAL (DOCUMENTO MESTRE)
+Atualizado em: 2026-02-13 (America/Cuiaba)
+
+======================================================================
+1) PROJETO
+======================================================================
+Nome do produto:
+- AG3D Calculadora – V1
+
+Objetivo:
+- Calculadora offline de custo de impressão 3D + histórico local.
+- Evolução futura: modo online com login Google + IA via backend (sem vazar chave).
+
+======================================================================
+2) BASE OFICIAL (IMUTÁVEL) / ROLLBACK
+======================================================================
+Base oficial atual (MESTRE / rollback):
+- AG3D_Calculadora_V1_BUILD1.zip
+
+Regras:
+- BUILD1 é IMUTÁVEL: nunca editar, nunca substituir, nunca “refatorar por cima”.
+- Toda mudança deve gerar uma nova build numerada.
+- Se uma build falhar: rollback usando BUILD1 como referência e reaplicando somente mudanças aprovadas.
+
+======================================================================
+3) COMO DEVE TRABALHAR (OBRIGATÓRIO)
+======================================================================
+Postura:
+- Engenheiro sênior (15+ anos), profissional, analítico e cuidadoso.
+- Não alterar nada sem autorização explícita do usuário.
+
+PROIBIDO:
+- Alterar a BUILD1.
+- Apagar funcionalidades existentes sem autorização.
+- “Chutar” mudanças de UI radicalmente.
+- Criar código sem antes planejar e listar mudanças.
+- Enviar build sem validação mínima (pente fino).
+
+FLUXO OBRIGATÓRIO:
+ANTES de mexer:
+1) Escrever um planejamento do que será alterado.
+2) Listar exatamente:
+   - O que será modificado
+   - Onde (arquivo(s) / função / seletor CSS)
+   - Por que
+3) Aguardar autorização.
+
+DEPOIS de mexer:
+4) Reportar detalhadamente:
+   - O que foi modificado / adicionado / removido
+   - Impactos
+5) Confirmar:
+   - Não quebrou funcionalidades existentes
+   - Nada “blindado” foi removido
+   - Banco/presets continuam íntegros
+
+======================================================================
+4) VERSIONAMENTO (NOME DOS ZIPS)
+======================================================================
+Padrão:
+- AG3D_Calculadora_V1_BUILD1.zip
+- AG3D_Calculadora_V1_BUILD2.zip
+- AG3D_Calculadora_V1_BUILD3.zip
+...
+- AG3D_Calculadora_V1_BUILD14.zip
+
+Regra:
+- Somente substitui o número da build. Não inventar outro padrão.
+
+======================================================================
+5) REGRAS DE UI (REFERÊNCIA: BUILD1)
+======================================================================
+- Visual base da BUILD1 deve ser mantido.
+- Melhorias permitidas: legibilidade, contraste, organização, pequenos refinamentos.
+- Evitar poluição visual.
+- Gavetas e padrão visual original devem permanecer.
+- Não repetir label e placeholder com o mesmo texto.
+- Campo manutenção deve ficar junto da impressora (regra de UI do projeto).
+
+======================================================================
+6) BANCO / PRESETS (LOCKED) E USUÁRIO (OVERRIDES)
+======================================================================
+Banco/presets devem conter (mínimo esperado):
+- 27 estados (UF + Nome) com tarifas individuais.
+- Impressoras com watts corretos (inclui Masterprint).
+- 10+ marcas de filamento (valores variáveis por marca).
+
+Comportamento obrigatório:
+- Itens base são LOCKED (blindados): não podem ser apagados.
+- Usuário pode:
+  - Criar novos itens (estado/máquina/filamento).
+  - Editar valores de itens LOCKED via override (somente o valor, não o nome).
+  - Apagar somente o que criou.
+- Deve existir forma de “restaurar padrão” e “apagar tudo do usuário” SEM mexer no banco base.
+
+Storage (localStorage) – chaves principais:
+- ag3d_user_db_v1      -> itens criados pelo usuário
+- ag3d_overrides_v1    -> overrides do usuário sobre itens LOCKED
+- ag3d_history_v1      -> histórico de cálculos
+- ag3d_draft_v1        -> rascunho do cálculo
+
+======================================================================
+7) IA (OFFLINE) – ESCOPO ATUAL
+======================================================================
+Modo offline:
+- Bolinha flutuante (FAB) com logo transparente.
+- Balões de dica (20–40 frases embaralhadas) com X para fechar no mobile.
+- Sem integração de API real nesta fase.
+
+Mensagem inicial desejada (quando IA online existir):
+- “Travou na impressão? Me diga os sintomas e o material (PLA/PETG/ABS) que eu te guio em 3 passos.”
+
+======================================================================
+8) ROADMAP ONLINE (FUTURO – NÃO IMPLEMENTAR AGORA)
+======================================================================
+- Login Google obrigatório para liberar IA.
+- IA só via backend (Netlify Functions), nunca expor chave no front.
+- Limites:
+  - 20 perguntas por usuário/dia (reset meia-noite)
+  - Limite mensal global 28.000 interações (modo economia a partir de 25.000)
+  - max_output_tokens = 800
+- Segurança:
+  - Backend com contadores + kill switch mensal
+  - “Airbag” final com cartão pré-pago (~R$60)
+
+======================================================================
+9) PDF (REGRAS)
+======================================================================
+- Gerar somente resumo do cálculo (não print da página inteira).
+- Não gerar folha branca.
+
+======================================================================
+10) CHECKLIST DE VALIDAÇÃO (TODA BUILD ENTREGUE)
+======================================================================
+- Site abre sem erros (console).
+- Presets LOCKED aparecem.
+- Criar item funciona.
+- Editar item criado funciona.
+- Editar LOCKED (só valor) funciona e reflete no display e no cálculo.
+- Apagar item criado funciona.
+- LOCKED não pode ser apagado.
+- Histórico funciona (lista, busca, filtros se existirem).
+- Opções de limpeza/restauração (quando existirem) funcionam sem mexer no base.
+
+======================================================================
+11) CHANGELOG (RESUMO DO QUE JÁ FOI FEITO ATÉ A BUILD14)
+======================================================================
+BUILD1 (BASE MESTRE)
+- Estado inicial do projeto (referência visual e funcional).
+
+BUILD6 (APROVADA PELO USUÁRIO)
+- Ajustes da bolinha/IA e logo conforme iterações (Build6 foi a base “boa”).
+
+BUILD7 (PROBLEMÁTICA)
+- Houve quebra do JS e perda de funcionalidades (não usar como base).
+
+BUILD8 (CORREÇÃO PARCIAL)
+- Banco/presets voltaram, mas edição de LOCKED não funcionava como desejado.
+
+BUILD10 (ETAPA DE OVERRIDES)
+- Estrutura de overrides e menu ⚙️ no Histórico adicionados (com problemas de UX posteriormente corrigidos).
+
+BUILD14 (PARTE 1 – APROVADA)
+- Correção crítica: “Salvar” refletindo imediatamente no display e no cálculo.
+- Editar LOCKED: nome bloqueado, muda somente valor, salva override local.
+
+BUILD12 (PARTE 2 – APROVADA)
+- Removido comportamento “Restaurar” do index (tela principal).
+- “Restaurar padrão” fica no Histórico (⚙️).
+- Menu ⚙️ passa a abrir ancorado no botão (parece sair da engrenagem).
+- Removido texto “(presets)”.
+
+BUILD13 (GRUPOS A + B – APROVADA)
+- Volta da “lixeira” (🗑️) para apagar itens do usuário no index.
+- LOCKED continua não apagável no index.
+- Removido sufixo “(meu)” dos itens criados pelo usuário (lista fica limpa).
+
+BUILD14 (GRUPO C – ESTA BUILD)
+- Arquivo AG3D_INSTRUCOES.txt transformado em documento mestre completo e cumulativo.
+- Nenhuma alteração funcional no código (somente documentação).
+
+======================================================================
+12) NOTAS IMPORTANTES
+======================================================================
+- Se algo “sumir” no GitHub Pages, limpar cache pode ser necessário (o navegador pode servir arquivos antigos).
+- Sempre testar console do navegador se algo não responder (erros JS impedem inicialização).
+
+Fim.
+
+
+BUILD15 – REFINOS DE UX (BAIXO RISCO)
+- Histórico: botão ✕ para fechar/recolher o painel de detalhes.
+- Histórico: botão de apagar no detalhe virou ícone 🗑️.
+- Menu ⚙️: remover cor vermelha do 'Apagar tudo do usuário' (texto padronizado).
+- Toast/mensagens: agora aparecem centralizadas na tela (não no rodapé).
+
+
+BUILD16 – NOMEAR CÁLCULO + AJUSTES DE ALINHAMENTO
+- Ao clicar CALCULAR, se não houver nome, abre modal opcional para nomear.
+- Ajuste visual: botões Duplicar e 🗑️ no detalhe do histórico alinhados e com mesmo estilo.
+- Documentação: apenas 1 arquivo mestre (LEIA_ME_PRIMEIRO.txt) mantido no ZIP.
+
+
+BUILD18 – AJUSTES VISUAIS (SEM MEXER EM LÓGICA)
+- Detalhe do histórico: botões Duplicar e 🗑️ com mesmo tamanho/alinhamento.
+- Detalhe do histórico: botão de apagar ficou apenas com ícone 🗑️ (sem texto).
+- Modal 'Nome da peça': botões padronizados com o tema do app.
+
+
+BUILD18 – AJUSTES DE HISTÓRICO (SEM MEXER NO CÁLCULO)
+- Detalhe do histórico: 🗑️ movida para o topo (ao lado do ✕), evitando desalinhamento.
+- Detalhe do histórico: ações principais ficaram embaixo: Duplicar para Calculadora + Gerar PDF.
+- Modal do nome: botões forçados para o tema (sem branco estourado).
+
+
+BUILD19 – CORREÇÕES DE DETALHE + PDF + MODAL (PENTE FINO)
+- Removida a segunda lixeira no rodapé do detalhe (agora só existe 🗑️ no topo).
+- Rodapé do detalhe: Duplicar para Calculadora + Gerar PDF.
+- Modal 'Nome da peça': botões agora usam as classes do app (btn-ghost / btn-primary), padronizando as cores.
+
+
+BUILD20 – PADRONIZAÇÃO FINAL DO MODAL
+- Botão 'Continuar sem nome' agora possui o mesmo padrão visual do 'Salvar nome' (azul claro, mesmo fundo e estilo).
+
+
+BUILD21 – PADRONIZAÇÃO VISUAL DO MODAL
+- Botões 'Continuar sem nome' e 'Salvar nome' agora herdam exatamente a mesma classe/estilo do botão CALCULAR (cor 100% idêntica).
+- Removidos overrides de cor hardcoded do modal (evita divergência futura).
+- 'Novo cálculo' permanece como ação secundária (intencional para hierarquia de UX).
+
+
+BUILD22 – COR DO MODAL 100% IGUAL AO CALCULAR
+- Removidos overrides específicos de cor do modal.
+- Botões 'Continuar sem nome' e 'Salvar nome' usam exatamente a mesma classe do botão CALCULAR (herança total).
+
+
+BUILD23 – GRUPO 5 (IA OFFLINE) – NÍVEL 1 ESTÁVEL
+- Banco de dicas expandido para 30 frases (20–40 conforme requisito).
+- Anti-repetição: evita mostrar a mesma frase em sequência.
+- Cooldown ao fechar (X): 5 minutos reais (localStorage).
+- Animação suave: balão aparece/some com fade (sem piscar).
+
+
+BUILD29 – V2 MODULAR PARALELA (TESTE, SEM MEXER NA V1)
+- Adicionada pasta /v2 com versão modular (vários .js) mantendo o comportamento.
+- V2 usa storage separado (_v2) para não tocar nos dados da V1.
+- V1 Build28 permanece intacta como referência estável.
+
+
+BUILD30 – CORREÇÃO PDF (V2)
+- Correção de formatação monetária no PDF do Histórico da V2: agora valores numéricos são formatados em pt-BR (R$ 0,00), evitando saída "BRL 131.70"/números quebrados.
+- Sem alteração de cálculo, presets, histórico (estrutura), IA ou UI.
+
+
+======================================================================
+4) COMO ABRIR / QUAL USAR (SEM CONFUSÃO)
+======================================================================
+REGRA DE OURO:
+- USE SEMPRE A V2 (EVOLUÇÃO). A V1 É APENAS BACKUP/ROLLBACK.
+
+ABRIR NO PC (OFFLINE – SEM BACKEND):
+1) Abra o arquivo: index.html (na raiz)
+2) Clique em: "Abrir V2 (recomendado)"
+   - Calculadora V2: v2/index.html
+   - Histórico V2:   v2/history.html
+3) Para conferir o backup:
+   - V1: v1/index.html
+   - Histórico V1: v1/history.html
+
+IMPORTANTE SOBRE STORAGE (localStorage):
+- A V2 usa chaves próprias (sufixo _v2) para não misturar dados com a V1.
+- Se você abrir pelo "duplo clique" (file://), alguns navegadores podem tratar armazenamento de forma diferente.
+- Para testes consistentes (principalmente quando envolver backend), prefira rodar via servidor (Netlify).
+
+======================================================================
+5) NETLIFY / BACKEND – VISÃO GERAL (SEM IA REAL AINDA)
+======================================================================
+ESTADO ATUAL:
+- Existe um esqueleto de backend em: infra/netlify/functions/ai.js
+- Por padrão não há chave e não há IA real (zero custo). É só o encaixe.
+- A V2 tem fallback: se backend falhar, continua usando IA offline.
+
+PUBLICAR NO NETLIFY (RECOMENDADO – VIA GITHUB):
+- O Netlify precisa ver o index.html e netlify.toml na raiz do repositório.
+- Se no GitHub os arquivos estiverem dentro de uma subpasta (ex.: "CONSTRUÇÃO 35"), o Netlify pode dar 404.
+- Solução preferida: mover o conteúdo desta build para a raiz do repositório.
+- Alternativa: configurar Base directory no Netlify (mais sujeito a confusão/auto-preenchimento).
+
+======================================================================
+6) O QUE TESTAR ANTES DE APROVAR UMA BUILD
+======================================================================
+CHECKLIST (V1 e V2):
+- Cálculo: valores não podem virar NaN.
+- Insumos: soma correta.
+- Presets: LOCKED não apaga; item do usuário apaga.
+- Histórico: salva ao clicar CALCULAR; abre detalhes; duplicar; excluir.
+- PDF: nunca em branco; moeda em R$ 0,00 (sem BRL e sem números quebrados).
+- IA offline: dicas alternando; X aplica 5 min.
+
+======================================================================
+7) DOCUMENTOS IMPORTANTES
+======================================================================
+- AG3D_MASTER_PROJECT_BIBLE_v3_0.txt (regras e roadmap)
+- docs/CHANGELOG.txt (histórico cumulativo)
+- docs/INSTRUCOES_COMPLETAS_DO_PROJETO.txt (guia completo)
+- docs/BACKUP_GERAL_STATUS.txt (o que foi feito e o que falta)
+- docs/RELATORIO_TESTES_BUILD36.txt (checagem e testes realizados)

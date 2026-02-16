@@ -1,0 +1,43 @@
+====================================================================
+AG3D CALCULADORA – RELATÓRIO DE TESTES (AUTOMATIZADOS) – BUILD36
+====================================================================
+Gerado em: 2026-02-13 (America/Cuiaba)
+
+OBJETIVO
+- Validar integridade do pacote (V1 e V2), sem alterar lógica.
+- Executar verificações automáticas possíveis fora do navegador.
+
+1) TESTES EXECUTADOS (AUTOMÁTICOS)
+1.1 Checagem de sintaxe JavaScript (Node --check)
+- Verificado: todos os .js em /v1, /v2, /infra
+- Resultado: OK (0 erros)
+
+1.2 Checagem de referências dos HTML (links/scripts/imagens)
+- Verificado: index.html (launcher), history.html, v1/index.html, v1/history.html, v2/index.html, v2/history.html
+- Resultado:
+  - OK após incluir style.css na raiz (necessário para v2/index.html e v2/history.html)
+
+1.3 Teste rápido dos formatadores pt-BR (moeda/número) usados pela V2
+- Funções: formatCurrencyBR / formatNumberBR (v2/config.js)
+- Saídas do teste:
+  - formatCurrencyBR(131.7) -> R$ 131,70
+  - formatCurrencyBR(50.3)  -> R$ 50,30
+  - formatNumberBR(12.3456,2) -> 12,35
+- Resultado esperado: prefixo "R$" e vírgula como separador decimal.
+- Resultado: OK
+
+2) O QUE NÃO FOI POSSÍVEL TESTAR 100% AUTOMÁTICO (LIMITAÇÃO DO AMBIENTE)
+- Teste visual completo (UI/DOM) e fluxo de cliques (precisaria de navegador/headless).
+- Geração real de PDF no navegador (depende de window.print / canvas / APIs do browser).
+
+3) RECOMENDAÇÃO DE TESTE MANUAL (STRESS)
+Para “stress test” real:
+- Faça 20–30 cálculos com valores aleatórios (tempo, peso, lucro, insumos).
+- Gere PDF em 10+ itens do histórico.
+- Crie/edite/apague 10+ presets do usuário.
+- Use a V2 por pelo menos 10 minutos para validar bolha/cooldown.
+- Compare com V1 em 2–3 cenários iguais (resultados devem bater).
+
+====================================================================
+FIM
+====================================================================

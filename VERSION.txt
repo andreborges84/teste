@@ -1,0 +1,6 @@
+AG3D Calculadora
+Base oficial: V2
+Build: V2_BUILD21
+Data: 2026-02-15
+Notas: Separado "CALCULAR" (prévia) de "SALVAR NO HISTÓRICO" (confirmação). Modal de nome agora tem Cancelar/Salvar sem nome/Salvar com nome; X cancela sem calcular/salvar.
+Notas: Validações padronizadas em banner no formulário (sem janelinhas inconsistentes). Estado de "alterações pendentes" desabilita salvar até recalcular.

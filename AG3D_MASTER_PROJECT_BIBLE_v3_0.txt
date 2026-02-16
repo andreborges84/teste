@@ -1,0 +1,165 @@
+
+====================================================================
+AG3D CALCULADORA – MASTER PROJECT BIBLE v3.0
+REORGANIZADO ESTRATEGICAMENTE
+Gerado em: 13/02/2026 21:25
+====================================================================
+
+Este documento substitui versões anteriores do MASTER.
+Ele organiza o projeto em blocos estratégicos claros:
+1. Estado Atual (V1 Offline)
+2. Consolidação
+3. Evolução Online
+4. Expansão do Produto
+
+====================================================================
+🔹 BLOCO 1 – ESTADO ATUAL (V1 OFFLINE ESTÁVEL)
+====================================================================
+
+Nome: AG3D Calculadora – V1
+
+Base imutável:
+AG3D_Calculadora_V1_BUILD1.zip
+
+Regras absolutas:
+- BUILD1 nunca pode ser alterada.
+- Toda modificação gera nova build.
+- Rollback sempre possível.
+- Nenhuma funcionalidade existente pode ser removida sem autorização.
+
+Arquitetura atual:
+- index.html
+- style.css
+- script.js (monolítico controlado)
+
+Funcionalidades existentes e estáveis:
+
+✔ Sistema completo de cálculo
+✔ Histórico com detalhamento
+✔ Nome opcional da peça
+✔ Duplicar para calculadora
+✔ Gerar PDF individual
+✔ Excluir item individual
+✔ Presets editáveis (override localStorage)
+✔ Reset apenas de dados do usuário
+✔ IA offline com 20–40 frases
+✔ Cooldown real 5 minutos
+✔ Fade suave do balão
+✔ Padronização numérica (Build24)
+
+Fórmulas (IMUTÁVEIS):
+
+Energia = (Watts / 1000) × Horas × Tarifa
+Filamento = (Peso / 1000) × PrecoKg
+Manutenção = Horas × ValorManutencao
+CustoTotal = Energia + Filamento + Manutenção + Insumos
+ValorVenda = CustoTotal × (1 + Margem/100)
+Lucro = ValorVenda − CustoTotal
+TicketMedio = ValorVenda / Quantidade
+
+Nada disso pode ser alterado sem autorização explícita.
+
+====================================================================
+🔹 BLOCO 2 – CONSOLIDAÇÃO V1
+====================================================================
+
+Objetivo:
+Fortalecer a estrutura interna sem alterar comportamento.
+
+Inclui:
+
+• Centralização leve de configurações (APP_CONFIG)
+• Organização interna de constantes
+• Checklist final de estabilidade
+• Congelamento oficial da V1
+
+Regras:
+- Não modularizar ainda.
+- Não criar arquivos novos nesta fase.
+- Não alterar lógica de cálculo.
+- Não alterar estrutura do histórico.
+
+Após conclusão:
+Definir snapshot oficial V1 Estável.
+
+====================================================================
+🔹 BLOCO 3 – EVOLUÇÃO ONLINE
+====================================================================
+
+Objetivo:
+Transformar o sistema offline em sistema autenticado e escalável.
+
+Inclui:
+
+1. Login Google obrigatório
+2. Backend (Netlify Functions)
+3. IA real via API (chave protegida)
+4. Limite 20 perguntas por usuário/dia
+5. Reset automático à meia-noite
+6. Limite mensal global 28.000 interações
+7. Modo economia após 25.000
+8. Kill switch mensal
+9. Airbag cartão pré-pago (~R$60)
+10. max_output_tokens = 800
+
+Regras:
+- Backend obrigatório para proteger chave.
+- Controle de tokens obrigatório.
+- Monitoramento de custo obrigatório.
+- Nunca expor chave no frontend.
+
+====================================================================
+🔹 BLOCO 4 – EXPANSÃO DO PRODUTO
+====================================================================
+
+Objetivo:
+Automatizar parte do orçamento através de upload de modelos.
+
+Funcionalidades planejadas:
+
+• Upload STL e 3MF
+• Extração de volume
+• Cálculo automático de peso (Volume × Densidade)
+• Estimativa automática de tempo
+• Preenchimento automático dos campos
+• Permitir ajuste manual posterior
+• PDF incluir dados do arquivo enviado
+
+Regras:
+
+- Upload é complemento, não substituição.
+- Sempre permitir edição manual.
+- Nunca sobrescrever valores sem confirmação.
+- Preferencialmente processar STL no backend.
+
+Impacto estratégico:
+Transforma AG3D em sistema semi-automatizado.
+
+====================================================================
+🔹 PRINCÍPIO FUNDADOR FINAL
+====================================================================
+
+O sistema deve permanecer:
+
+Estável.
+Profissional.
+Previsível.
+Sem regressão.
+Sem quebra estrutural.
+
+Toda evolução deve respeitar o BLOCO 1 como base sólida.
+
+====================================================================
+FIM DO MASTER v3.0
+====================================================================
+
+
+[BUILD46]
+- Histórico V2: correção estrutural (unificação de página e storage).
+- UX: botão "Detalhar" + accordion inline (sem scroll para o fim).
+- Limpar histórico fecha detalhes e limpa lista.
+- Storage HISTORY: ag3d_v2_history.
+
+[BUILD48]
+- UX Histórico: botões com estilo do CALCULAR, fechar com ✕, clique no card alterna detalhe.
+- UX Modais: tipografia/padding ajustados para melhor leitura.

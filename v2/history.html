@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AG3D Calculadora - Histórico</title>
+  <link rel="stylesheet" href="../style.css" />
+  <meta name="theme-color" content="#0d0d0d" />
+
+  <!-- Ícones (PWA / atalhos) -->
+  <link rel="icon" href="icons/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/android-chrome-192x192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/android-chrome-512x512.png" />
+</head>
+<body data-page="history">
+  <!-- SVG icon sprite (stroke follows currentColor) -->
+  <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-gear" viewBox="0 0 24 24">
+      <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M19.4 13a7.97 7.97 0 0 0 .05-2l2-1.2-2-3.4-2.3.7a8.3 8.3 0 0 0-1.7-1L15 3h-6l-.4 2.1a8.3 8.3 0 0 0-1.7 1L4.6 5.4l-2 3.4 2 1.2a8 8 0 0 0 0 2l-2 1.2 2 3.4 2.3-.7a8.3 8.3 0 0 0 1.7 1L9 21h6l.4-2.1a8.3 8.3 0 0 0 1.7-1l2.3.7 2-3.4-2-1.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24">
+      <path d="M3 12a9 9 0 0 1 15.4-6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M18 3v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M21 12a9 9 0 0 1-15.4 6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-broom" viewBox="0 0 24 24">
+      <path d="M14 3l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M12 5l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M3 21c4-2 6-6 7-8l5 5c-2 1-6 3-8 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M3 6h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <path d="M8 6V4h8v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+      <path d="M6 6l1 16h10l1-16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+      <path d="M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </symbol>
+  </svg>
+  <div class="app">
+    <header class="topbar">
+      <a class="icon-btn" href="index.html" aria-label="Voltar">←</a>
+      <div class="brand">
+        <img src="../assets/logo.PNG" alt="AG3D" class="logo" />
+        <div class="brand-text">
+          <div class="brand-title">Histórico</div>
+        </div>
+      </div>
+          <button class="icon-btn" id="btnOptions" aria-label="Opções"><svg class="ico"><use href="#i-gear" xlink:href="#i-gear"></use></svg></button>
+    </header>
+
+    <div class="options-menu" id="optionsMenu" aria-hidden="true">
+  <button class="opt-btn" id="optClearHistory"><span class="btn-ico"><svg class="ico"><use href="#i-trash" xlink:href="#i-trash"></use></svg></span><span>Limpar histórico</span></button>
+  <button class="opt-btn" id="optResetPresets"><span class="btn-ico"><svg class="ico"><use href="#i-reset" xlink:href="#i-reset"></use></svg></span><span>Restaurar padrão</span></button>
+  <button class="opt-btn danger" id="optClearAll"><span class="btn-ico"><svg class="ico"><use href="#i-broom" xlink:href="#i-broom"></use></svg></span><span>Apagar dados do usuário</span></button>
+</div>
+
+<main class="content">
+      <section class="card">
+        <div class="section-title">Resumo do mês</div>
+        <div class="dash">
+          <div class="dash-item">
+            <div class="dash-label">Cálculos</div>
+            <div class="dash-value" id="dCount">0</div>
+          </div>
+          <div class="dash-item">
+            <div class="dash-label">Venda total</div>
+            <div class="dash-value" id="dVenda">R$ 0,00</div>
+          </div>
+          <div class="dash-item">
+            <div class="dash-label">Lucro total</div>
+            <div class="dash-value" id="dLucro">R$ 0,00</div>
+          </div>
+          <div class="dash-item">
+            <div class="dash-label">Ticket médio</div>
+            <div class="dash-value" id="dTicket">R$ 0,00</div>
+          </div>
+        </div>
+        <div class="subhint">Filtro: mês atual (pela data do cálculo).</div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">Buscar</div>
+        <!-- Linha 1: busca + filtros rápidos -->
+        <div class="row" style="flex-wrap:wrap;align-items:flex-end">
+          <div style="flex:1 1 220px;min-width:220px">
+            <label for="hSearch">Buscar por nome da peça</label>
+            <input id="hSearch" type="text" placeholder="Ex: chaveiro, suporte, vaso..." />
+          </div>
+          <div style="flex:0 0 190px;min-width:190px">
+            <label for="hFilter">Filtro</label>
+            <select id="hFilter">
+              <option value="all">Tudo</option>
+              <option value="month">Este mês</option>
+              <option value="last7">Últimos 7 dias</option>
+            </select>
+          </div>
+          <button class="mini-btn" id="btnClearFilters" title="Limpar filtros" style="height:46px"><svg class="ico"><use href="#i-close" xlink:href="#i-close"></use></svg></button>
+        </div>
+
+        <!-- Linha 2: intervalo -->
+        <div class="row" style="margin-top:10px;flex-wrap:wrap">
+          <div style="flex:1 1 180px;min-width:180px">
+            <label for="dateFrom">De</label>
+            <input type="date" id="dateFrom" />
+          </div>
+          <div style="flex:1 1 180px;min-width:180px">
+            <label for="dateTo">Até</label>
+            <input type="date" id="dateTo" />
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">Lista</div>
+        <div id="hList" class="hlist"></div>
+      </section>
+
+      <section class="card" id="hDetailCard" style="display:none;" data-disabled="true">
+        <div class="section-title detail-title"><span>Detalhes</span><div class="detail-head-actions"><button class="icon-btn" id="btnDelCalcTop" aria-label="Apagar este cálculo"><svg class="ico"><use href="#i-trash" xlink:href="#i-trash"></use></svg></button><button class="icon-btn" id="btnCloseDetail" aria-label="Fechar detalhe"><svg class="ico"><use href="#i-close" xlink:href="#i-close"></use></svg></button></div></div>
+        <div class="summary" id="hDetail"></div>
+        <div class="actions">
+          <button class="btn-secondary" id="btnDup">Duplicar para Calculadora</button>
+          <button class="btn-secondary" id="btnPdfHist">Gerar PDF</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="config.js"></script>
+  <script src="utils.js"></script>
+  <script src="input-guards.js"></script>
+  <script src="presets-locked.js"></script>
+  <script src="overrides.js"></script>
+  <script src="userdb.js"></script>
+  <script src="select-render.js"></script>
+  <script src="modal.js"></script>
+  <script src="insumos.js"></script>
+  <script src="calc-history.js"></script>
+  <script src="history-page.js"></script>
+  <script src="ui.js"></script>
+  <script src="name-modal.js"></script>
+  <script src="init.js"></script>
+</body>
+</html>

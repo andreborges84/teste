@@ -1,0 +1,205 @@
+BUILD16 — 2026-02-15
+- UX: Ajuste comercial fica oculto por padrão (botão 'Ajustar preço (opcional)') para não confundir iniciantes.
+- UX: Margem base permanece visível como referência; Margem final e Lucro final só aparecem quando há valor no ajuste.
+- Sem alterações no motor de cálculo/persistência/PDF.
+
+BUILD14
+- PDF: modal centralizado (Controle / Cliente) no botão GERAR PDF
+- PDF: abre em nova aba (sem rodapé e sem print automático) + botão “Imprimir / Salvar”
+- Ajuste comercial: campo opcional “Preço final desejado (total)” recalcula lucro/margem em tempo real
+- Histórico: PDF Controle/Cliente usando valores finais (ajustados) quando existirem
+
+BUILD44
+- UX mínima: indicador de alterações não salvas (V2)
+- Ajuste de layout no resumo (lucro alinhado)
+- Histórico: abrir detalhe sem pular para o fim da página
+
+====================================================================
+AG3D CALCULADORA – CHANGELOG (CUMULATIVO)
+====================================================================
+Gerado em: 13/02/2026
+
+STATUS OFICIAL
+- V1 OFFLINE ESTÁVEL (PROD): BUILD28
+- V2 MODULAR (TESTE/EVOLUÇÃO): BUILD30+ (abrir /v2/index.html)
+
+REGRAS-CHAVE
+- BUILD1 é base imutável e nunca pode ser alterada.
+- Toda mudança gera nova build/ZIP completa.
+- V1 (produtiva/offline) deve permanecer estável. Mudanças estruturais grandes vão para V2.
+- Fórmulas são imutáveis sem autorização explícita.
+
+RESUMO POR BUILD (relevantes para o estado atual)
+
+BUILD34 – Organização de infra/docs/icons (V2) (sem mudar comportamento)
+- Ícones e favicons movidos para v2/icons
+- Functions movidas para infra/netlify/functions
+- Docs em docs/
+
+BUILD35 – Limpeza da raiz + favicon maior (V2) (sem mudar comportamento)
+- V1 movida para /v1 (backup isolado)
+- Logo compartilhada em /assets
+- Raiz virou launcher (atalho V2/V1)
+- Favicons V2 regenerados (menos padding, ícone maior)
+- Backend setup atualizado com passos simples
+
+- BUILD1  : Base mestre imutável.
+- BUILD24 : Padronização numérica (Intl.NumberFormat).
+- BUILD25 : APP_CONFIG (centralização leve).
+- BUILD26 : UX Presets — remove sufixo “(seu)”; criar seleciona automático; apagar atualiza render.
+- BUILD27 : UX Presets — força evento change após seleção programática.
+- BUILD28 : Inputs numéricos — bloqueia E/e (+/-) para evitar notação científica.
+- BUILD29 : V2 modular criada em /v2 com storage separado (_v2).
+- BUILD30 : V2 — PDF corrigido (moeda pt-BR “R$”, sem “BRL” e sem números quebrados).
+- BUILD31 : V2 — IA/FAB com chaves isoladas (_v2) + dicas centralizadas no APP_CONFIG (sem alterar comportamento).
+- BUILD32 : V2 — IA: camada "Provider" (offline isolado) para permitir plugar backend depois, sem mexer no UI.
+- BUILD33 : V2 — Ponte online (scaffold): Netlify Functions skeleton + provider backend (com fallback offline) + favicon corrigido na V2.
+
+CHECKLIST RÁPIDO (pós-build)
+- Testar cálculo (com insumo).
+- Testar histórico (listar, detalhe, duplicar, excluir).
+- Testar presets (editar locked, criar usuário, apagar usuário, locked não apaga).
+- Testar reset.
+- Testar PDF (nunca branco).
+- Testar IA offline (cooldown e anti-repetição).
+- Testar mobile.
+
+PRÓXIMOS PASSOS (BLOCO 3 — ONLINE)
+- Login Google obrigatório.
+- Backend (Netlify Functions).
+- Contadores de uso (20/dia, 28k/mês, modo economia após 25k, kill switch, airbag).
+- IA real via backend com max_output_tokens = 800.
+
+
+BUILD36 – Pacote cumulativo com V1+V2 + documentação completa + checagem automática
+- Incluído style.css na raiz (necessário para V2; V1 continua usando /v1/style.css)
+- Adicionados documentos:
+  - docs/INSTRUCOES_COMPLETAS_DO_PROJETO.txt
+  - docs/BACKUP_GERAL_STATUS.txt
+  - docs/RELATORIO_TESTES_BUILD36.txt
+- LEIA_ME_PRIMEIRO expandido (uso V1/V2, checklist, visão Netlify)
+
+
+BUILD37 – Melhoria A: Consistência de Quantidade (bloqueio preventivo do PDF)
+- V2: Insumos agora têm opção "por peça" (checkbox).
+- Se marcado "por peça": a quantidade do insumo deve ser igual à quantidade mestre (Qtd de peças).
+- Se houver divergência: exibe alerta e impede gerar PDF (no cálculo e no histórico).
+- Mantém cálculo/fórmulas inalterados (apenas validação antes do PDF).
+
+BUILD38
+- Melhoria A (Consistência de Quantidade): ao marcar 'por peça', a quantidade do insumo sincroniza automaticamente com Qtd de peças (qtdPecas) e fica travada.
+- Atualização automática também quando o usuário muda qtdPecas.
+
+BUILD39
+- Bugfix (Histórico → Duplicar): insumos não somiam ao duplicar para a calculadora.
+- Agora, se o usuário preencheu valor/quantidade mas deixou a descrição vazia, o insumo é preservado no histórico com nome padrão "Insumo".
+- Mantém compatibilidade com históricos antigos.
+
+
+
+BUILD40 (2026-02-14 20:34)
+- V2: adicionado campo 'Custo/peça' (custo total ÷ qtd de peças) no painel de resultados.
+- Sem alterações em V1, cálculo base, histórico, presets ou PDF.
+
+
+BUILD41 (2026-02-14)
+- PDF: adiciona "Custo por peça" no resumo impresso (V2 e Histórico).
+- PDF: fecha automaticamente a aba/janela de impressão após concluir (reduz travamentos/"carregando").
+
+
+BUILD42
+- Fix: impressão/PDF mais estável via iframe (evita travamento com 2+ insumos em mobile)
+- PDF: detalha insumos (lista cada item) além do total
+- PDF: ajusta caminho do logo para evitar quadrado quebrado
+
+
+BUILD43
+- V2: Resumo agora mostra detalhamento dos insumos (mesmo padrão do PDF) logo abaixo do total de insumos.
+- V2 Histórico: lista e detalhe passam a exibir resumo/detalhe dos insumos (nome + quantidade × valor).
+- Nota: Gerar PDF não salva no histórico (orientação exibida na tela).
+
+==================================================
+BUILD46 — Correção estrutural do Histórico (V2)
+Data: 2026-02-15 00:05
+Base: BUILD44 (estável)
+--------------------------------------------------
+Correções:
+- Histórico V2 unificado em uma única página (v2/history.html); links do menu apontam para ela.
+- Chave única de storage do histórico V2: ag3d_v2_history (padronizado via v2/config.js).
+- Histórico agora usa botão explícito "Detalhar" (não clica no card inteiro).
+- Detalhe expande inline (accordion real) e não joga a página para o final.
+- "Limpar histórico" remove lista e fecha qualquer detalhe aberto (sem estado preso).
+Notas:
+- Cálculo, PDF, presets e V1 não foram alterados.
+==================================================
+
+
+==================================================
+BUILD47 — Ajuste visual botões do Histórico
+Data: 2026-02-15 00:16
+--------------------------------------------------
+- Ajuste visual dos botões Duplicar / Gerar PDF / Apagar
+- Melhor enquadramento na caixa do detalhe
+- Sem alteração de lógica
+==================================================
+
+==================================================
+BUILD48 — Ajustes UX/Visual (Histórico + Modais)
+Data: 2026-02-15 00:32
+Base: BUILD47
+--------------------------------------------------
+- Histórico V2: botão "Detalhar" com visual de ação (mesmo estilo do CALCULAR).
+- Botão de fechar do detalhe virou "✕".
+- Clique no card (fora dos botões) também alterna abrir/fechar detalhe.
+- Botões Duplicar / Gerar PDF / Apagar com estilo do CALCULAR e melhor encaixe.
+- Modais (Adicionar/Editar etc): tipografia e padding ajustados para melhor leitura.
+==================================================
+
+
+==================================================
+BUILD49 — Filtro semanal + Ajuste leve menu
+Data: 2026-02-15 00:40
+--------------------------------------------------
+- Histórico: adicionada opção "Semana atual".
+- Ajuste visual leve no menu lateral (drawer).
+==================================================
+
+
+==================================================
+BUILD50 — Filtro por intervalo de datas
+Data: 2026-02-15 00:43
+--------------------------------------------------
+- Histórico: adicionado filtro manual por data (De / Até).
+- Permite visualizar registros antigos por período específico.
+==================================================
+
+
+==================================================
+V2_BUILD14 — Menu ⚙️ do Histórico padronizado
+Data: 2026-02-15
+--------------------------------------------------
+- Histórico: menu de opções (⚙️) padronizado para o design do app.
+- Removidos emojis (↩️/🔥) e substituídos por ícones SVG consistentes.
+- Melhor alinhamento e espaçamento dos itens do dropdown.
+==================================================
+
+==================================================
+V2_BUILD15_RTESTA — RTesta (consolidação matemática)
+Data: 2026-02-15
+--------------------------------------------------
+- Resultado consolidado: base (auto) + final (comercial) em um único estado.
+- Ajuste comercial: modo Total ou Por peça.
+- Margem base aparece como referência pequena quando há ajuste.
+- PDF (cliente/controle) e Histórico passam a ler apenas do resultado final consolidado.
+- Elimina inconsistências de margem/lucro causadas por variáveis intermediárias.
+
+
+==================================================
+V2_BUILD21 — Prévia + Salvar no Histórico + validação padronizada
+Data: 2026-02-15
+--------------------------------------------------
+- Fluxo novo: CALCULAR apenas gera a prévia (não salva automaticamente).
+- Botão novo: SALVAR NO HISTÓRICO (abre modal com: Cancelar, Salvar sem nome, Salvar com nome).
+- Cancelar (X, clique fora ou botão Cancelar) não salva e não recalcula.
+- Validações (ex.: tempo/peso/impressora) padronizadas em banner no formulário (sem popups inconsistentes).
+- Botão Salvar fica desabilitado quando há alterações pendentes até recalcular.

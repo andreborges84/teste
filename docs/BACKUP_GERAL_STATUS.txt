@@ -1,0 +1,61 @@
+====================================================================
+AG3D CALCULADORA – BACKUP GERAL (O QUE FOI FEITO / O QUE FALTA)
+====================================================================
+Gerado em: 2026-02-13 (America/Cuiaba)
+
+1) ESTADO ATUAL OFICIAL
+- V1 OFFLINE (backup/produção): BUILD28 (congelada)
+- V2 OFFLINE (principal para evolução): baseline aprovada (Build32) e consolidada com PDF ok (Build30)
+- Pacote estruturado com V1+V2+infra+docs: Build35 (base desta Build36)
+
+2) FEITO (CONCLUÍDO / APROVADO)
+2.1 Núcleo do cálculo (imutável)
+- Fórmulas mantidas e estáveis.
+2.2 Presets / overrides / LOCKED
+- LOCKED não apaga.
+- Itens do usuário podem ser criados/apagados.
+- UX corrigida: criação seleciona automaticamente; lixeira consistente.
+2.3 Histórico
+- Salva ao clicar CALCULAR.
+- Detalhes, duplicar, excluir, busca/filtro.
+2.4 PDF
+- PDF não branco.
+- Correção aplicada na V2: valores monetários em pt-BR (R$ 0,00), sem "BRL" e sem números quebrados.
+2.5 IA offline (bolha)
+- Dicas 20–40, anti-repetição, cooldown real 5 min, fade/auto-hide.
+- Provider isolado na V2 para futuramente plugar backend.
+2.6 Modularização V2 (paralela)
+- V2 dividida em módulos (sem alterar comportamento).
+- Storage separado (*_v2) para não interferir na V1.
+2.7 Infra skeleton (sem risco)
+- Netlify Functions skeleton criado (sem chave, sem IA real, sem custo).
+- Fallback: se backend falhar, segue offline.
+
+3) AINDA FALTA (PRÓXIMAS ETAPAS)
+3.1 Online / Backend
+- Contadores e limites:
+  - 20 perguntas por usuário/dia (reset meia-noite)
+  - limite mensal global 28.000
+  - modo economia a partir de 25.000
+  - kill switch mensal
+  - airbag cartão pré-pago (~R$60)
+- Login Google obrigatório (antes de liberar IA real)
+- Logs estruturados e auditoria
+3.2 IA real
+- Chave protegida somente no backend
+- max_output_tokens = 800
+- Controle de custo
+3.3 Governança
+- Monitoramento e alertas
+- Versionamento comercial
+- Hardening de segurança
+
+4) PONTOS OPERACIONAIS (ATENÇÃO)
+- Deploy Netlify via GitHub exige que index.html e netlify.toml estejam na raiz do repositório.
+  Se estiver dentro de uma subpasta (ex.: "CONSTRUÇÃO 35"), o site pode dar 404.
+- Instalação do Netlify CLI pode falhar por rede (ECONNRESET) e permissões (EPERM) no Windows.
+  Alternativa recomendada: deploy via GitHub no painel do Netlify.
+
+====================================================================
+FIM
+====================================================================

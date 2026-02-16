@@ -1,0 +1,111 @@
+====================================================================
+AG3D CALCULADORA – INSTRUÇÕES COMPLETAS DO PROJETO (V1 + V2)
+====================================================================
+Gerado em: 2026-02-13 (America/Cuiaba)
+
+1) OBJETIVO
+- Este pacote (build) contém DUAS versões funcionais:
+  (A) V1 (backup / estável / rollback) – dentro de /v1
+  (B) V2 (evolução / modular / pronta para online) – dentro de /v2
+- A V1 NÃO deve ser alterada sem necessidade. A V2 é a trilha de evolução.
+
+2) COMO ABRIR SEM CONFUSÃO
+2.1 OFFLINE (sem backend)
+- Abra o arquivo: index.html (na raiz)
+- Clique em: "Abrir V2 (recomendado)"
+- Atalhos diretos:
+  - V2 calculadora: v2/index.html
+  - V2 histórico:   v2/history.html
+  - V1 calculadora: v1/index.html
+  - V1 histórico:   v1/history.html
+
+2.2 COM BACKEND LOCAL (Netlify Dev)
+IMPORTANTE: backend NÃO funciona abrindo por file:// (duplo clique). Precisa de servidor.
+Passo a passo (Windows):
+1) Instale Node.js (LTS). Confirme no CMD:
+   - node -v
+   - npm -v
+2) (Opcional) Instale Netlify CLI:
+   - npm install -g netlify-cli
+   - netlify -v
+   Observação: se sua rede bloquear, use deploy via GitHub no Netlify e deixe o CLI para depois.
+3) Na pasta da build (onde está netlify.toml), rode:
+   - netlify dev
+4) Abra no navegador:
+   - http://localhost:8888/         (launcher)
+   - http://localhost:8888/v2/index.html
+   - http://localhost:8888/.netlify/functions/ai
+
+3) COMO PUBLICAR NO NETLIFY (RECOMENDADO – VIA GITHUB)
+3.1 Conceito
+- O Netlify cria um site a partir do seu repositório do GitHub.
+- Para funcionar sem dor de cabeça, o Netlify precisa encontrar:
+  - index.html e netlify.toml na RAIZ do repositório.
+
+3.2 Passo a passo (sem linha de comando)
+1) Suba o conteúdo desta build para um repositório privado no GitHub.
+   - ATENÇÃO: se você subir como "uma pasta dentro do repo" (ex.: repo contém só "BUILD35/"),
+     o Netlify pode publicar a raiz e dar 404.
+2) No Netlify:
+   - Add new site → Import from Git → GitHub → selecione o repo
+   - Build command: (vazio)
+   - Publish directory: .   (um ponto)
+3) Deploy.
+4) Teste:
+   - https://SEU-SITE.netlify.app/
+   - https://SEU-SITE.netlify.app/v2/index.html
+   - https://SEU-SITE.netlify.app/.netlify/functions/ai
+
+4) ESTRUTURA DE PASTAS (O QUE É CADA COISA)
+- /v1
+  - V1 estável (Build28). Monolítico: script.js + style.css + html.
+- /v2
+  - V2 modular. JS separado por responsabilidade. IA offline por provider.
+- /infra/netlify/functions
+  - Backend skeleton (Netlify Functions). Ainda sem IA real e sem login.
+- /docs
+  - Documentação cumulativa e operacional.
+- /assets
+  - Logo/recursos compartilhados.
+- /style.css
+  - CSS compartilhado usado pela V2 (v2/index.html referencia ../style.css).
+
+5) REGRAS DE GOVERNANÇA (RESUMO OPERACIONAL)
+- BUILD1 é base imutável (não alterar).
+- Toda build/ZIP é backup cumulativo completo (código + docs + changelog).
+- Não alterar fórmulas sem autorização explícita.
+- V1 é backup; evolução é na V2.
+- Antes de mexer: plano claro; depois: changelog + testes.
+
+6) CHECKLIST DE TESTE (MANUAL – ANTES DE APROVAR)
+6.1 V2 (principal)
+- Cálculo:
+  - Estado, impressora, filamento selecionados
+  - Tempo, manutenção, peso, lucro % preenchidos
+  - Não pode aparecer NaN
+- Insumos:
+  - 1 insumo com valor e quantidade; total deve somar corretamente
+- Presets:
+  - LOCKED não apaga; editar LOCKED faz override
+  - Item do usuário: cria, seleciona, lixeira apaga na hora
+- Histórico:
+  - Salva ao calcular; abre detalhes; duplicar; excluir; busca/filtro
+- PDF:
+  - Nunca branco
+  - Moeda em "R$ 0,00" (sem "BRL" e sem casas quebradas)
+- IA offline:
+  - Dicas alternando
+  - X segura por 5 min
+
+6.2 V1 (backup)
+- Mesmo checklist essencial (cálculo, histórico, presets, PDF, IA offline)
+
+7) PRÓXIMAS ETAPAS (ROADMAP)
+- Build/Etapa: contador e limites no backend (20/dia, reset meia-noite; limite global; modo economia; kill switch; airbag).
+- Depois: login Google obrigatório.
+- Depois: IA real via backend (chave protegida; max_output_tokens = 800; logs; custo controlado).
+- Depois: governança/monitoramento/escala.
+
+====================================================================
+FIM
+====================================================================

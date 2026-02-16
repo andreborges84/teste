@@ -1,0 +1,59 @@
+====================================================================
+AG3D CALCULADORA – BACKEND SETUP (SKELETON) – BUILD35
+====================================================================
+
+O que existe nesta build (backend "ponte" – seguro)
+- netlify.toml                          (config do Netlify)
+- infra/netlify/functions/ai.js         (Function skeleton: responde ping; 'ask' retorna 501)
+
+Objetivo
+- Validar a ponte FRONT (V2) -> BACKEND (Netlify Function).
+- NÃO tem login ainda.
+- NÃO tem chamada OpenAI ainda.
+- NÃO tem chave.
+- Se o backend falhar, a V2 volta para o modo OFFLINE automaticamente.
+
+====================================================================
+PASSO A PASSO (Windows)
+====================================================================
+
+1) Instale o Node.js (LTS)
+- Procure por "Node.js LTS" e instale normalmente.
+
+2) Instale o Netlify CLI
+Abra o Prompt (CMD) ou PowerShell e rode:
+  npm install -g netlify-cli
+
+3) Abra a pasta do projeto
+- A pasta deve conter o arquivo "netlify.toml" na raiz.
+
+4) Rodar o servidor local do Netlify
+Dentro da pasta do projeto, rode:
+  netlify dev
+
+O Netlify vai subir um servidor (geralmente):
+  http://localhost:8888
+
+E expor as Functions em:
+  http://localhost:8888/.netlify/functions/ai
+
+5) Testar a V2 com backend (skeleton)
+A) Abra "v2/config.js" e mude:
+   APP_CONFIG.ASSISTANT.MODE = 'backend'
+
+B) Acesse a V2 pelo servidor do Netlify (não abrindo HTML direto):
+   http://localhost:8888/v2/index.html
+
+C) (Opcional) Teste ping no navegador:
+   http://localhost:8888/.netlify/functions/ai
+
+Se algo der errado, a V2 cai para OFFLINE automaticamente.
+
+====================================================================
+Notas importantes
+====================================================================
+- Para usar IA real depois: a chave fica SOMENTE no backend (Netlify env).
+- No GitHub Pages não existe Netlify Function. Para BLOCO 3 (online) você vai usar Netlify
+  (ou outro backend), não "file://".
+
+====================================================================

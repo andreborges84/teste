@@ -1,0 +1,83 @@
+
+==================================================
+AG3D CALCULADORA - STATUS COMPLETO DO PROJETO
+Base oficial: V2
+Build Atual: V2_BUILD16
+Data: 2026-02-15
+==================================================
+
+FASE 1 - VALIDAÇÃO OFFLINE
+----------------------------------------
+✔ V2 cálculo funcionando
+✔ PDF funcionando
+✔ Histórico salvando corretamente
+✔ Duplicar funcionando
+✔ Limpar histórico funcionando
+✔ Storage unificado (ag3d_v2_history)
+✔ Histórico unificado em v2/history.html
+✔ Botão explícito "Detalhar"
+✔ Accordion inline (sem scroll para fim)
+✔ Estado visual consistente
+✔ Indicador "Alterações não salvas"
+✔ Custo por peça funcionando
+✔ PDF sem travamento
+
+AJUSTE BUILD16
+----------------------------------------
+✔ Botões do histórico ajustados visualmente
+  - Duplicar
+  - Gerar PDF
+  - Apagar
+  - Largura proporcional
+  - Melhor enquadramento na caixa
+
+NÃO ALTERADO
+----------------------------------------
+- Cálculo principal
+- PDF estrutura interna
+- V1 congelada (Build28)
+
+BUILD16 (PRESSETS - UX)
+----------------------------------------
+✔ Modelos de insumos sem pop-up do navegador (modal interno padrão AG3D)
+✔ Removido botão redundante "+ Manual" no topo
+✔ Botão " + Adicionar insumo" permanece abaixo da lista (manual)
+
+PENDÊNCIAS FUTURAS REGISTRADAS
+----------------------------------------
+1) Sistema de Gaveta de Presets (usuário cria insumos salvos)
+2) PDF Profissional (layout melhorado, logo padronizada)
+3) Consistência mestre de quantidade com bloqueio PDF
+4) Revisão final de UX
+5) Auditoria completa da cadeia de cálculo
+
+ONDE PARAMOS
+----------------------------------------
+Projeto está estável na BUILD16.
+Histórico corrigido estruturalmente.
+Layout ajustado.
+Pronto para iniciar próxima fase (Presets ou PDF Pro).
+
+==================================================
+Este documento resume tudo que foi feito até agora.
+==================================================
+
+
+----------------------------------------
+BUILD16 (UX/Visual)
+- Histórico: botões no estilo do CALCULAR, fechar com ✕, clique no card alterna detalhe.
+- Modais: texto maior e padding ajustado para leitura.
+----------------------------------------
+
+
+----------------------------------------
+BUILD16
+- Filtro semanal no histórico.
+- Ajuste leve visual do menu lateral.
+----------------------------------------
+
+
+----------------------------------------
+V2_BUILD16
+- Filtro manual por data (intervalo De / Até).
+----------------------------------------

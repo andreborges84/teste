@@ -1,0 +1,7 @@
+[build]
+  publish = "."
+  functions = "infra/netlify/functions"
+
+[dev]
+  publish = "."
+  functions = "infra/netlify/functions"

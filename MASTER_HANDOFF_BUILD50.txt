@@ -1,0 +1,67 @@
+
+PROJETO: AG3D CALCULADORA
+STATUS OFICIAL: BUILD50
+Data de geração: 2026-02-15 00:50
+
+==================================================
+ESTADO ATUAL DO SISTEMA
+==================================================
+
+• V1 (Build28) congelada.
+• V2 ativa e estável.
+• Histórico funcional.
+• Filtros: Tudo / Mês atual / Semana atual / Intervalo manual de datas.
+• PDF funcional (multi-insumos).
+• Custo por peça implementado.
+• Indicador de alterações não salvas.
+• Accordion inline estável.
+• Botões padronizados (UX consolidada).
+• Storage único: ag3d_v2_history.
+
+==================================================
+OBJETIVO DA PRÓXIMA FASE
+==================================================
+
+1) Implementar GAVETA DE PRESETS DE INSUMOS
+   - Usuário cria preset.
+   - Edita.
+   - Remove.
+   - Aplica no cálculo.
+   - Salvo em localStorage separado.
+
+2) Implementar VALIDAÇÃO DE CONSISTÊNCIA
+   - Insumo marcado como “por peça” deve igualar qtdPecas.
+   - Se divergente → bloquear PDF com alerta.
+
+3) PDF PROFISSIONAL (fase posterior)
+   - Cabeçalho com logo.
+   - Data/hora formatada.
+   - Estrutura visual organizada.
+   - Sem quebrar versão funcional atual.
+
+4) Auditoria final da cadeia de cálculo
+   - Revisar todas fórmulas.
+   - Confirmar divisões corretas.
+   - Confirmar ausência de duplicidade.
+
+==================================================
+REGRAS PERMANENTES
+==================================================
+
+• Trabalhar incrementalmente.
+• Listar arquivos antes de alterar.
+• Listar impacto após alterar.
+• Builds cumulativas.
+• Nunca alterar V1.
+
+==================================================
+INSTRUÇÃO PARA NOVO CHAT
+==================================================
+
+Enviar este ZIP completo.
+Não explicar nada adicional.
+O chat deve ler este documento e continuar a partir daqui.
+
+==================================================
+FIM DO DOCUMENTO
+==================================================
